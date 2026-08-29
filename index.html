@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7f4">
+
+    <title>Vyrify | Message, Link, and File Checker</title>
+
+    <meta
+        name="description"
+        content="Vyrify helps you check suspicious messages, links, screenshots, PDFs, and files before you trust them. Free, private, and runs entirely in your browser."
+    >
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vyrify">
+    <meta property="og:title" content="Vyrify | Message, Link, and File Checker">
+    <meta
+        property="og:description"
+        content="Paste a message or link, or upload a file. Vyrify points out warning signs and safer next steps before you click, reply, or share information."
+    >
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Vyrify | Message, Link, and File Checker">
+    <meta
+        name="twitter:description"
+        content="Check suspicious messages, links, and files for scam warning signs — free and private."
+    >
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Vyrify">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/output.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <noscript>
+        <style>
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <a class="skip-link" href="#checker">Skip to checker</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#top" aria-label="Vyrify home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" focusable="false">
+                        <polyline points="23.25,7.5 14.6,23.9"/>
+                        <polyline points="9.4,10.5 17.1,18.75"/>
+                    </svg>
+                </span>
+
+                <span class="brand-copy">
+                    <strong>Vyrify</strong>
+                    <small>Safety checker</small>
+                </span>
+            </a>
+
+            <div class="header-actions">
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="#checker">Checker</a>
+                    <a href="#how">How it works</a>
+                    <a href="#guide">Safety guide</a>
+                    <a href="#faq">FAQ</a>
+                </nav>
+
+                <button
+                    class="install-button hidden"
+                    type="button"
+                    id="installButton"
+                >
+                    Install app
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="pageTitle">
+            <p class="eyebrow">Verify before you trust</p>
+
+            <h1 id="pageTitle">Check suspicious content clearly.</h1>
+
+            <p class="hero-text">
+                Paste a message or link, or upload a screenshot or document.
+                Vyrify points out warning signs and suggests safer next steps
+                before you click, reply, or share information.
+            </p>
+
+            <ul class="hero-tags">
+                <li>SMS</li>
+                <li>Email</li>
+                <li>Links</li>
+                <li>QR codes</li>
+                <li>Files</li>
+            </ul>
+
+            <p class="hero-note reveal">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 10.5V8a5 5 0 0 1 10 0v2.5M6 10.5h12a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7.5a1 1 0 0 1 1-1Z"/>
+                </svg>
+                <span>No sign-up. Nothing you paste or upload leaves your browser.</span>
+            </p>
+        </section>
+
+        <section class="steps-section" id="how" aria-labelledby="howTitle">
+            <div class="section-heading compact">
+                <div>
+                    <p class="section-kicker">How it works</p>
+                    <h2 id="howTitle">Three steps, no account required</h2>
+                </div>
+
+                <p>A quick, three-step process from paste to verdict.</p>
+            </div>
+
+            <div class="steps-grid">
+                <article class="step-card reveal">
+                    <span class="article-number">01</span>
+                    <h3>Choose &amp; paste</h3>
+                    <p>
+                        Pick SMS, email, link, or file, then paste the message
+                        or upload the screenshot, QR code, or document.
+                    </p>
+                </article>
+
+                <article class="step-card reveal">
+                    <span class="article-number">02</span>
+                    <h3>Vyrify checks it</h3>
+                    <p>
+                        Wording patterns, sender and domain checks, and
+                        sensitive-info detection run instantly in your
+                        browser.
+                    </p>
+                </article>
+
+                <article class="step-card reveal">
+                    <span class="article-number">03</span>
+                    <h3>Get a clear result</h3>
+                    <p>
+                        See a risk score, the exact warning signs found, and
+                        the safest next step to take before you act.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section
+            class="checker-section"
+            id="checker"
+            aria-labelledby="checkerTitle"
+        >
+            <div class="section-heading reveal">
+                <div>
+                    <p class="section-kicker">Vyrify checker</p>
+                    <h2 id="checkerTitle">What would you like to check?</h2>
+                </div>
+
+                <p>
+                    Add the suspicious content and check the result.
+                </p>
+            </div>
+
+            <div class="checker-grid">
+                <form class="checker-card reveal" id="checkerForm" novalidate>
+                    <div class="card-topline">
+                        <div>
+                            <h3>Start a check</h3>
+                            <p>Select the content type first.</p>
+                        </div>
+
+                        <span class="privacy-chip">
+                            <span aria-hidden="true"></span>
+                            Runs locally
+                        </span>
+                    </div>
+
+                    <div
+                        class="mode-row"
+                        role="radiogroup"
+                        aria-label="Checker type"
+                    >
+                        <button
+                            class="mode-button active"
+                            type="button"
+                            data-mode="sms"
+                            aria-pressed="true"
+                        >
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.2A.5.5 0 0 1 5 17.8V6.5Z"/>
+                                </svg>
+                            </span>
+                            SMS
+                        </button>
+
+                        <button
+                            class="mode-button"
+                            type="button"
+                            data-mode="email"
+                            aria-pressed="false"
+                        >
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Zm2 .2 6 4.1 6-4.1"/>
+                                </svg>
+                            </span>
+                            Email
+                        </button>
+
+                        <button
+                            class="mode-button"
+                            type="button"
+                            data-mode="link"
+                            aria-pressed="false"
+                        >
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9.5 14.5 14.5 9.5M10.6 6.4l1.2-1.2a4 4 0 0 1 5.7 5.7l-1.2 1.2M13.4 17.6l-1.2 1.2a4 4 0 0 1-5.7-5.7l1.2-1.2"/>
+                                </svg>
+                            </span>
+                            Link
+                        </button>
+
+                        <button
+                            class="mode-button"
+                            type="button"
+                            data-mode="file"
+                            aria-pressed="false"
+                        >
+                            <span class="mode-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M7 3.5h6.2L18 8.3v12.2H7V3.5Zm6 0v5h5"/>
+                                </svg>
+                            </span>
+                            File
+                        </button>
+                    </div>
+
+                    <div class="field-group" id="senderGroup">
+                        <div class="label-row">
+                            <label for="senderInput">Sender</label>
+                            <span>Optional</span>
+                        </div>
+
+                        <input
+                            id="senderInput"
+                            type="text"
+                            placeholder="Example: GCash Alert or 0917 000 0000"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="field-group hidden" id="fileGroup">
+                        <label for="fileInput">
+                            Upload screenshot, QR, PDF, or file
+                        </label>
+
+                        <div class="file-drop">
+                            <input
+                                id="fileInput"
+                                type="file"
+                                accept="image/*,.pdf,.txt,.csv,.doc,.docx"
+                            >
+
+                            <span id="fileMeta">
+                                PNG, JPG, PDF, TXT, CSV, DOC, or DOCX
+                            </span>
+                        </div>
+
+                        <div
+                            class="file-progress hidden"
+                            id="fileProgress"
+                            aria-hidden="true"
+                        >
+                            <span id="fileProgressFill"></span>
+                        </div>
+
+                        <p class="field-hint" id="fileStatus">
+                            Your file stays in the browser. QR, OCR, and PDF
+                            reading may take a moment.
+                        </p>
+                    </div>
+
+                    <div class="field-group hidden" id="domainGroup">
+                        <div class="label-row">
+                            <label for="officialDomainInput">
+                                Official domain
+                            </label>
+                            <span>Optional</span>
+                        </div>
+
+                        <input
+                            id="officialDomainInput"
+                            type="text"
+                            placeholder="Example: gcash.com or school.edu.ph"
+                            autocomplete="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            aria-describedby="domainHint"
+                        >
+
+                        <p class="field-hint" id="domainHint">
+                            Add the real domain when checking a form, sign-up,
+                            or application link.
+                        </p>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="messageInput" id="messageLabel">
+                            Message content
+                        </label>
+
+                        <p class="field-hint" id="inputHint">
+                            Paste the full suspicious message for a better result.
+                        </p>
+
+                        <textarea
+                            id="messageInput"
+                            rows="8"
+                            placeholder="Paste the suspicious SMS here..."
+                            aria-describedby="inputHint charCount"
+                        ></textarea>
+                    </div>
+
+                    <div class="textarea-footer">
+                        <span id="charCount">0 characters</span>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            id="redactButton"
+                        >
+                            Hide personal info
+                        </button>
+                    </div>
+
+                    <div
+                        class="sample-row"
+                        role="group"
+                        aria-label="Try a sample"
+                    >
+                        <span class="sample-label">Try a sample</span>
+
+                        <button
+                            type="button"
+                            class="sample-button"
+                            data-sample="bank"
+                        >
+                            Bank scam
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sample-button"
+                            data-sample="formLink"
+                        >
+                            Form link
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sample-button"
+                            data-sample="normalLink"
+                        >
+                            Normal link
+                        </button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button
+                            class="button primary"
+                            type="submit"
+                            id="analyzeButton"
+                        >
+                            <span class="btn-spinner" aria-hidden="true"></span>
+                            <span class="btn-label">Analyze message</span>
+                        </button>
+
+                        <button
+                            class="button secondary"
+                            type="button"
+                            id="clearButton"
+                        >
+                            Clear
+                        </button>
+                    </div>
+
+                    <p class="form-note">
+                        Vyrify provides a risk estimate, not a final verdict.
+                        Confirm important requests through the organization’s
+                        official app, website, or phone number.
+                    </p>
+                </form>
+
+                <aside
+                    class="result-card reveal"
+                    id="resultCard"
+                    tabindex="-1"
+                    aria-live="polite"
+                    aria-label="Analysis result"
+                >
+                    <div class="empty-state" id="emptyState">
+                        <span class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3.5 19 6v5.3c0 4.3-2.5 7.7-7 9.2-4.5-1.5-7-4.9-7-9.2V6l7-2.5Zm-3 8 2 2 4-4"/>
+                            </svg>
+                        </span>
+
+                        <p class="eyebrow">Result</p>
+                        <h2>Ready for your first check</h2>
+
+                        <p>
+                            Your risk score, warning signs, link details, and
+                            recommended actions will appear here.
+                        </p>
+
+                        <div class="empty-features" aria-hidden="true">
+                            <span>Risk score</span>
+                            <span>Warning signs</span>
+                            <span>Safe steps</span>
+                        </div>
+                    </div>
+
+                    <div class="result-content hidden" id="resultContent">
+                        <div class="result-topline">
+                            <div>
+                                <p class="eyebrow">Risk result</p>
+                                <h2 id="riskTitle">Caution</h2>
+                            </div>
+
+                            <span class="risk-badge" id="riskBadge">0%</span>
+                        </div>
+
+                        <div class="score-bar" aria-hidden="true">
+                            <span id="scoreFill"></span>
+                        </div>
+
+                        <p class="summary" id="riskSummary"></p>
+
+                        <div class="result-block">
+                            <h3 id="typeHeading">Possible scam type</h3>
+                            <p id="scamType">Not enough information</p>
+                        </div>
+
+                        <div class="result-block">
+                            <h3>Warning signs</h3>
+                            <ul class="reason-list" id="reasonList"></ul>
+                        </div>
+
+                        <div class="result-block">
+                            <h3>Trust score breakdown</h3>
+                            <div
+                                class="score-breakdown"
+                                id="scoreBreakdown"
+                            ></div>
+                        </div>
+
+                        <div class="result-block">
+                            <h3>Sensitive info detected</h3>
+                            <div
+                                class="sensitive-list"
+                                id="sensitiveList"
+                            ></div>
+                        </div>
+
+                        <div class="result-block">
+                            <h3>Link details</h3>
+                            <div id="linkList" class="link-list"></div>
+                        </div>
+
+                        <div
+                            class="result-block hidden"
+                            id="formChecklistBlock"
+                        >
+                            <h3>Form safety checklist</h3>
+
+                            <ul
+                                class="form-checklist"
+                                id="formChecklist"
+                            ></ul>
+                        </div>
+
+                        <div
+                            class="result-block hidden"
+                            id="highlightBlock"
+                        >
+                            <h3>Highlighted text</h3>
+
+                            <div
+                                class="highlight-box"
+                                id="highlightText"
+                            ></div>
+                        </div>
+
+                        <div class="result-block">
+                            <h3>Safe next steps</h3>
+                            <ol class="next-steps" id="nextSteps"></ol>
+                        </div>
+
+                        <div class="safe-action hidden" id="safeActionPanel">
+                            <strong>Safest action</strong>
+                            <p id="safeActionText"></p>
+                        </div>
+
+                        <div class="result-actions">
+                            <button
+                                class="button primary full"
+                                type="button"
+                                id="safeActionButton"
+                            >
+                                Show safe action
+                            </button>
+
+                            <button
+                                class="button secondary full"
+                                type="button"
+                                id="copyReportButton"
+                            >
+                                Copy safety report
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section
+            class="guide-wrap"
+            id="guide"
+            aria-labelledby="guideTitle"
+        >
+            <div class="section-heading compact reveal">
+                <div>
+                    <p class="section-kicker">Simple checks</p>
+                    <h2 id="guideTitle">A safer way to continue</h2>
+                </div>
+
+                <p>
+                    Use these reminders even when a message or page looks
+                    professional.
+                </p>
+            </div>
+
+            <div class="guide-section">
+                <article class="guide-card reveal">
+                    <div class="article-heading">
+                        <span class="article-number">01</span>
+
+                        <div>
+                            <p class="eyebrow">Quick guide</p>
+                            <h2>Before you fill out a form</h2>
+                        </div>
+                    </div>
+
+                    <ul class="guide-list">
+                        <li>
+                            Make sure the domain matches the real company,
+                            school, or government office.
+                        </li>
+
+                        <li>
+                            Be careful with forms asking for passwords, OTPs,
+                            bank details, IDs, or wallet information.
+                        </li>
+
+                        <li>
+                            Check a QR code’s destination before opening it.
+                        </li>
+
+                        <li>
+                            Open the official website yourself instead of using
+                            a message link.
+                        </li>
+
+                        <li>
+                            Do not upload documents until you have verified who
+                            owns the form.
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="history-card reveal">
+                    <div class="history-topline">
+                        <div class="article-heading">
+                            <span class="article-number">02</span>
+
+                            <div>
+                                <p class="eyebrow">This device only</p>
+                                <h2>Recent checks</h2>
+                            </div>
+                        </div>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            id="clearHistoryButton"
+                        >
+                            Clear
+                        </button>
+                    </div>
+
+                    <div id="historyList" class="history-list">
+                        <p class="muted">No recent checks yet.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq" aria-labelledby="faqTitle">
+            <div class="section-heading compact reveal">
+                <div>
+                    <p class="section-kicker">Good to know</p>
+                    <h2 id="faqTitle">Frequently asked questions</h2>
+                </div>
+
+                <p>How Vyrify works, and what it can’t promise.</p>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item reveal">
+                    <summary>
+                        Does Vyrify send my messages or files anywhere?
+                    </summary>
+
+                    <p>
+                        No. Pattern matching, OCR, QR reading, and PDF text
+                        extraction all run in your browser using JavaScript.
+                        Nothing you paste or upload is sent to a server.
+                    </p>
+                </details>
+
+                <details class="faq-item reveal">
+                    <summary>How accurate is the risk score?</summary>
+
+                    <p>
+                        Vyrify compares wording, senders, and domains against
+                        common scam patterns. It helps you spot suspicious messages
+                        and decide what to check before taking action.
+                    </p>
+                </details>
+
+                <details class="faq-item reveal">
+                    <summary>Does Vyrify save what I check?</summary>
+
+                    <p>
+                        It saves your last 5 results, including the risk level,
+                         score, and type. Your message is not saved. The results 
+                         are stored in your browser’s local storage so you can check 
+                         them later. Clearing your history removes them completely,
+                          and the data stays on your device.
+                    </p>
+                </details>
+
+                <details class="faq-item reveal">
+                    <summary>What file types can it read?</summary>
+
+                    <p>
+                        Plain text and CSV files are read directly. PDFs are
+                        scanned for text, up to the first 3 pages.
+                        Screenshots and images are read with on-device OCR
+                        and checked for QR codes. DOC/DOCX text extraction
+                        isn’t supported yet, paste the visible text instead.
+                    </p>
+                </details>
+
+                <details class="faq-item reveal">
+                    <summary>
+                        What should I do if something looks risky?
+                    </summary>
+
+                    <p>
+                        Follow the "Safe next steps" in your result: don’t
+                        click the link or reply, and verify directly through
+                        the organization’s official channel. Never share
+                        OTPs, PINs, or passwords, even if the message looks
+                        legitimate.
+                    </p>
+                </details>
+
+                <details class="faq-item reveal">
+                    <summary>
+                        Can Vyrify guarantee something is 100% safe?
+                    </summary>
+
+                    <p>
+                        No automated tool can catch every scam or clear every
+                        safe message. Use the risk score as one signal
+                        alongside your own judgment and official
+                        verification.
+                    </p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">
+            <strong>Vyrify</strong>
+            <p>Verify before you trust.</p>
+
+            <p class="footer-about">
+                Vyrify is a free tool that scans messages, links, and files
+                for common scam patterns. It runs entirely in your browser —
+                nothing you paste or upload is sent to a server.
+            </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#checker">Checker</a>
+            <a href="#how">How it works</a>
+            <a href="#guide">Safety guide</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <p class="footer-disclaimer">
+            Educational tool only. Results may not identify every safe or
+            harmful item correctly. Always confirm important requests through
+            the organization's official app, website, or hotline.
+        </p>
+    </footer>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"
+        defer
+    ></script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"
+        defer
+    ></script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"
+        defer
+    ></script>
+
+    <script src="script.js" defer></script>
+    <script src="reveal.js" defer></script>
+    <script src="pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+    "name": "Vyrify — Message, Link, and File Checker",
+    "short_name": "Vyrify",
+    "description": "Check suspicious messages, links, screenshots, and files for scam warning signs. Free, private, and works offline.",
+    "id": "/",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#f6f7f4",
+    "theme_color": "#177b5b",
+    "categories": ["utilities", "security"],
+    "icons": [
+        {
+            "src": "icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
